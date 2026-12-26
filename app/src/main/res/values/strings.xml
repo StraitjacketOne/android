@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cloudcap</string>
+    <string name="record">Aufnahme</string>
+    <string name="stop">Stopp</string>
+    <string name="play">Abspielen</string>
+    <string name="status_idle">Bereit</string>
+</resources>

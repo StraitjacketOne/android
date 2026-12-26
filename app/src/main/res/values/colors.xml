@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#101114</color>
+    <color name="ink">#F4F1EA</color>
+    <color name="muted">#B7B1A6</color>
+    <color name="record">#8C1D18</color>
+    <color name="stop">#2C3138</color>
+    <color name="play">#1E4D3A</color>
+    <color name="icon_bg">#8C1D18</color>
+</resources>

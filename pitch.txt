@@ -1,0 +1,35 @@
+Pitch für Grok Build – POC „Live-Chunk Audio Recorder → eigener PHP-Endpunkt“ZielMinimalistische Android-App, die Audio aufnimmt und während der Aufnahme in kurzen Chunks an einen eigenen PHP-Endpunkt auf Strato-Webspace schickt.
+
+Die Datei auf dem Server wächst praktisch in Echtzeit. Wird das Handy mitten in der Aufnahme weggenommen oder gelöscht, ist der Großteil der Aufnahme bereits auf dem Server gesichert.Kernanforderungen
+Minimal-UI: nur Record, Stop, Play
+Chunk-Upload alle 3–5 Sekunden (konfigurierbar)
+PHP-Skript auf dem Webspace nimmt Chunks entgegen, hängt sie an eine wachsende Datei an und gibt ACK zurück
+Kein dauerhafter lokaler Speicher der Aufnahme (nur temporärer Buffer)
+Einfache Authentifizierung (Token im Header)
+Funktioniert auf normalem Shared Hosting (kein VPS, keine Daemon-Prozesse)
+ArchitekturTextAndroid App                          Strato PHP-Endpunkt
+────────────                         ────────────────────
+Record → erzeugt kurze Audio-Chunks  
+         │
+         ├─ POST /upload.php?action=start     → neue Datei + session_id
+         ├─ POST /upload.php?action=chunk     → Chunk anhängen + ACK
+         ├─ POST /upload.php?action=chunk     → …
+         └─ POST /upload.php?action=finish    → finalisieren + HashPHP-Seite (drei Aktionen in einem Skript)
+start → Datei anlegen, session_id zurückgeben
+chunk → Audio-Daten an bestehende Datei anhängen, empfangene Bytes bestätigen
+finish → Datei abschließen, optional SHA-256 zurückgeben
+Android-Seite
+MediaRecorder oder AudioRecord für kurze Segmente
+OkHttp (oder ähnlich) für die POSTs
+Einfacher State: Idle / Recording / Uploading
+Bei ACK weiter mit nächstem Chunk, bei Fehler Retry oder Abbruch
+Nicht-Ziele für den POC
+Kein Google Drive
+Keine komplexe UI
+Keine Transkription
+Kein Hintergrund-Dauerbetrieb über Stunden (Fokus auf „Aufnahme starten und Chunks schicken“)
+Erfolgskriterium POCAufnahme starten → mehrere Chunks kommen auf dem Server an und werden korrekt an eine Datei angehängt → Stop → Datei ist abspielbar.
+
+Bei simuliertem Verbindungsabbruch sind die bereits geACKten Chunks auf dem Server vorhanden.Das ist der kompakte Pitch. Du kannst ihn so an Grok Build geben.
+
+Wenn du noch etwas ergänzen oder kürzen willst (z. B. gewünschtes Audioformat, Token-Handling, Ordnerstruktur auf dem Server), sag Bescheid.

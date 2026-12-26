@@ -1,0 +1,13 @@
+.gradle/
+.sdk/
+.idea/
+*.iml
+local.properties
+cloudcap.properties
+captures/
+build/
+**/build/
+webspace/config.php
+webspace/upload/*.wav
+webspace/upload/*.json
+webspace/upload/*.tmp
